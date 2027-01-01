@@ -1,0 +1,61 @@
+{
+  "phase": "Published",
+  "version": 8,
+  "world": "L",
+  "channel": "echo",
+  "trace": [
+    {
+      "iris": 0,
+      "echo": 0
+    },
+    {
+      "echo": 1,
+      "iris": 1
+    },
+    {
+      "iris": 1,
+      "echo": 0
+    }
+  ],
+  "pending": {},
+  "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+  "kind": "rehearsal",
+  "title": "The Rooms Below the Tide",
+  "result": {
+    "total": 10,
+    "broken": false,
+    "eligibleScore": 10,
+    "log": [
+      {
+        "beat": 1,
+        "position": 0,
+        "iris": 0,
+        "echo": 0,
+        "tile": "+",
+        "points": 2,
+        "total": 2,
+        "broken": false
+      },
+      {
+        "beat": 2,
+        "position": 3,
+        "iris": 1,
+        "echo": 1,
+        "tile": "+",
+        "points": 5,
+        "total": 7,
+        "broken": false
+      },
+      {
+        "beat": 3,
+        "position": 2,
+        "iris": 1,
+        "echo": 0,
+        "tile": "+",
+        "points": 3,
+        "total": 10,
+        "broken": false
+      }
+    ]
+  }
+}

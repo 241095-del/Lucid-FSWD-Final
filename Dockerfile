@@ -10,6 +10,7 @@ COPY --from=build /opt/lucid/node_modules node_modules
 COPY --from=build /opt/lucid/dist dist
 COPY --from=build /opt/lucid/public public
 COPY data data
+COPY scripts scripts
 ENV HOST=0.0.0.0
 USER node
 EXPOSE 3000

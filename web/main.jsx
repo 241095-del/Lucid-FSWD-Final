@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { HashRouter, useLocation, useNavigate } from "react-router-dom";
 import { Provider, useDispatch, useSelector } from "react-redux";
 import { configureStore, createSlice } from "@reduxjs/toolkit";
 import { enqueue, remove, pending } from "./queue";
@@ -38,20 +39,45 @@ function Wave({ bits, label }) {
     </div>
   );
 }
-function Laboratory({ atlas, api, path, task, busy }) {
+function Laboratory({ atlas, api, path, task, busy, keeper }) {
   const [channel, C] = useState("silent"),
     [plan, P] = useState(),
     [mix, M] = useState([]),
-    [result, R] = useState();
+    [result, R] = useState(),
+    [certificate, Cert] = useState(),
+    [imported, IMP] = useState();
   const change = () => {
     P(null);
     M([]);
     R(null);
+    Cert(null);
   };
   return (
     <>
       <section>
         <h2>Atlas</h2>
+        {keeper && (
+          <label>
+            Import atlas JSON
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f)
+                  task(async () =>
+                    IMP(await api("api/atlas/import", { raw: await f.text() })),
+                  );
+              }}
+            />
+          </label>
+        )}
+        {imported && (
+          <>
+            <p>Stored revision: {imported.revision}</p>
+            <Download name="imported-atlas" data={imported.atlas} />
+          </>
+        )}
         <div className="scroll">
           <table>
             <thead>
@@ -108,6 +134,24 @@ function Laboratory({ atlas, api, path, task, busy }) {
         >
           Search policies
         </button>
+        <button
+          disabled={busy}
+          onClick={() =>
+            task(async () =>
+              Cert(await api(path + "/certificate?channel=" + channel)),
+            )
+          }
+        >
+          Exact lottery
+        </button>
+        {certificate && (
+          <section>
+            <h3>{certificate.status}</h3>
+            <p>Guarantee: {certificate.value || "None"}</p>
+            <p>Expected scores: {certificate.expectations?.join(" · ")}</p>
+            <Download name="certificate" data={certificate} />
+          </section>
+        )}
         {plan && (
           <>
             <p>
@@ -195,11 +239,22 @@ function Theatre() {
     [at, A] = useState(""),
     [error, E] = useState(""),
     [busy, B] = useState(false),
-    [page, G] = useState("Dive"),
+    [archiveSeq, AS] = useState("0"),
+    [interpretation, INT] = useState(null),
     [world, W] = useState(""),
     [channel, C] = useState("silent"),
+    [kind, K] = useState("rehearsal"),
     [note, N] = useState(""),
     [drafts, Q] = useState([]);
+  const navigate = useNavigate(),
+    route = useLocation();
+  const page =
+    {
+      "/laboratory": "Laboratory",
+      "/journal": "Journal",
+      "/archive": "Archive",
+    }[route.pathname] || "Dive";
+  const G = (x) => navigate(x === "Dive" ? "/" : "/" + x.toLowerCase());
   const path = "api/dive/" + id;
   const keeper = role === "keeper";
   async function api(url, data) {
@@ -212,7 +267,11 @@ function Theatre() {
       body: data && JSON.stringify(data),
     });
     const json = await res.json();
-    if (!res.ok) throw Error(json.message || res.status);
+    if (!res.ok) {
+      const e = Error(json.message || res.status);
+      e.status = res.status;
+      throw e;
+    }
     return json;
   }
   async function task(fn) {
@@ -243,8 +302,17 @@ function Theatre() {
       (x) => x.role === role && x.id === id,
     );
     for (const row of list) {
-      await api(path + "/notes", row.payload);
-      await remove(row.tag);
+      try {
+        await api(row.kind === "choice" ? path : path + "/notes", row.payload);
+        await remove(row.tag);
+      } catch (e) {
+        if (e.status === 409) {
+          await remove(row.tag);
+          E("Draft superseded or rejected; refresh current beat");
+          continue;
+        }
+        throw e;
+      }
     }
     Q([]);
     await refresh();
@@ -264,7 +332,11 @@ function Theatre() {
   }
   useEffect(() => {
     if (!token) return;
-    task(refresh);
+    task(async () => {
+      await refresh();
+      Q((await pending()).filter((x) => x.role === role && x.id === id));
+      if (navigator.onLine) await sync();
+    });
     const timer = setInterval(() => refresh().catch((e) => E(e.message)), 2400);
     const connect = () => task(sync);
     window.addEventListener("online", connect);
@@ -275,12 +347,21 @@ function Theatre() {
   }, [token, at]);
   const command = (action, extra = {}) =>
     task(async () => {
-      await api(path, {
+      const payload = {
         action,
         ...extra,
         key: crypto.randomUUID(),
-        version: s.version,
-      });
+        ...(action === "choose" ? { beat: s.beat } : { version: s.version }),
+      };
+      if (action === "choose") {
+        await enqueue({ tag: payload.key, id, role, kind: "choice", payload });
+        Q((await pending()).filter((x) => x.role === role && x.id === id));
+        if (!navigator.onLine) {
+          E("Drafted offline. Reconnect to submit.");
+          return;
+        }
+        await sync();
+      } else await api(path, payload);
       await refresh();
     });
   const alert = <div role="alert">{error}</div>;
@@ -356,7 +437,7 @@ function Theatre() {
         )}
       </div>
       <nav>
-        {["Dive", "Laboratory", "Journal"].map((x) => (
+        {["Dive", "Laboratory", "Journal", "Archive"].map((x) => (
           <button key={x} aria-current={page === x} onClick={() => G(x)}>
             {x}
           </button>
@@ -389,11 +470,19 @@ function Theatre() {
                       ))}
                     </select>
                   </label>
+                  <label>
+                    Performance type
+                    <select value={kind} onChange={(e) => K(e.target.value)}>
+                      <option value="rehearsal">Rehearsal</option>
+                      <option value="official">Official certified draw</option>
+                    </select>
+                  </label>
                   <button
                     onClick={() =>
                       command("open", {
                         world: world || atlas.worlds[0].id,
                         channel,
+                        kind,
                       })
                     }
                   >
@@ -415,6 +504,20 @@ function Theatre() {
                   <Wave bits={s.signal.own} label="Your decisions" />
                 </div>
                 <p>Whisper · {s.signal.message}</p>
+                {drafts
+                  .filter((d) => d.kind === "choice")
+                  .map((d) => (
+                    <p key={d.tag}>
+                      Drafted: beat {d.payload.beat}, choice {d.payload.bit}
+                    </p>
+                  ))}
+                <button onClick={() => task(sync)}>Sync drafts</button>
+                <p>
+                  History: <code>{s.signal.key}</code>
+                </p>
+                {s.kind === "official" && (
+                  <p>Prescribed choice: {s.prescribed}</p>
+                )}
                 {s.phase === "Dreaming" &&
                   (s.submitted ? (
                     <strong>Choice sealed</strong>
@@ -422,6 +525,7 @@ function Theatre() {
                     [0, 1].map((bit) => (
                       <button
                         key={bit}
+                        disabled={s.kind === "official" && s.prescribed !== bit}
                         onClick={() => command("choose", { seat: role, bit })}
                       >
                         Choose {bit}
@@ -452,8 +556,51 @@ function Theatre() {
           </fieldset>
         </>
       )}
+      {page === "Archive" && (
+        <section>
+          <h2>Historical interpretation</h2>
+          {s.phase !== "Published" ? (
+            <p>Publish before viewing archive.</p>
+          ) : (
+            <>
+              <label>
+                Archive sequence
+                <input
+                  type="number"
+                  min="0"
+                  value={archiveSeq}
+                  onChange={(e) => AS(e.target.value)}
+                />
+              </label>
+              <button
+                onClick={() =>
+                  task(async () =>
+                    INT(
+                      await api(
+                        path + "/interpretation?sequence=" + archiveSeq,
+                      ),
+                    ),
+                  )
+                }
+              >
+                Load interpretation
+              </button>
+              {interpretation && (
+                <>
+                  <p>
+                    Score: {interpretation.total} ·{" "}
+                    {interpretation.broken ? "Fractured" : "Intact"}
+                  </p>
+                  <pre>{JSON.stringify(interpretation.log, null, 2)}</pre>
+                  <Download name="interpretation" data={interpretation} />
+                </>
+              )}
+            </>
+          )}
+        </section>
+      )}
       {page === "Laboratory" && (
-        <Laboratory {...{ atlas, path, api, task, busy }} />
+        <Laboratory {...{ atlas, path, api, task, busy, keeper }} />
       )}
       {page === "Journal" && (
         <>
@@ -514,6 +661,8 @@ function Theatre() {
 }
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>
-    <Theatre />
+    <HashRouter>
+      <Theatre />
+    </HashRouter>
   </Provider>,
 );

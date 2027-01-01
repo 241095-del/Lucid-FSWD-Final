@@ -38,10 +38,11 @@ export class Bulletin {
   @Column("simple-json") summary!: object;
 }
 export function visible(notes: Note[]) {
-  const active = new Map<string, Note>();
-  for (const note of notes) {
-    if (note.op === "add") active.set(note.text, note);
-    else if (note.seen.length) active.delete(note.text);
-  }
-  return [...active.values()];
+  const removed = new Set(
+    notes.filter((n) => n.op === "remove").flatMap((n) => n.seen),
+  );
+  const adds = new Map(
+    notes.filter((n) => n.op === "add").map((n) => [n.tag, n]),
+  );
+  return [...adds.values()].filter((n) => !removed.has(n.tag));
 }

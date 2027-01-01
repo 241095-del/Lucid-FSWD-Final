@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: Lucid examination API
+  version: 1.1.0
+servers:
+  - url: http://localhost:3000
+  - url: http://localhost:8080
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  schemas:
+    Command:
+      type: object
+      required: [key, action]
+      additionalProperties: false
+      properties:
+        key: {type: string, pattern: '^[A-Za-z0-9_-]{1,80}$'}
+        action: {type: string, enum: [open, choose, publish]}
+        version: {type: integer, minimum: 0}
+        beat: {type: integer, minimum: 1}
+        seat: {type: string, enum: [iris, echo]}
+        bit: {type: integer, enum: [0, 1]}
+        world: {type: string}
+        channel: {type: string, enum: [silent, iris, echo]}
+        kind: {type: string, enum: [rehearsal, official]}
+        ticketIndex: {type: string, description: Test mode only}
+paths:
+  /login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, password]
+              properties:
+                name: {type: string, enum: [keeper, iris, echo]}
+                password: {type: string}
+      responses:
+        '201': {description: Session and role}
+        '401': {description: Invalid credentials}
+  /api/atlas:
+    get:
+      responses:
+        '200': {description: Public atlas}
+  /api/dive/{id}:
+    parameters:
+      - {in: path, name: id, required: true, schema: {type: string, pattern: '^[a-z0-9-]{1,40}$'}}
+    get:
+      parameters:
+        - {in: query, name: at, schema: {type: integer}}
+      responses:
+        '200': {description: Role projection}
+        '401': {description: Invalid session}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Command'}
+      responses:
+        '200': {description: Accepted or original receipt}
+        '400': {description: Malformed command}
+        '401': {description: Invalid session}
+        '403': {description: Forbidden actor}
+        '409': {description: Conflicting action}
+  /api/dive/{id}/certificate:
+    parameters:
+      - {in: path, name: id, required: true, schema: {type: string}}
+    get:
+      parameters:
+        - {in: query, name: channel, schema: {type: string, enum: [silent, iris, echo]}}
+        - {in: query, name: amended, schema: {type: boolean}}
+      responses:
+        '200': {description: Exact certificate or no safe policy}
+  /api/dive/{id}/interpretation:
+    parameters:
+      - {in: path, name: id, required: true, schema: {type: string}}
+    get:
+      parameters:
+        - {in: query, name: sequence, schema: {type: integer}}
+        - {in: query, name: beat, schema: {type: integer}}
+      responses:
+        '200': {description: Historical interpretation with source interval}
+        '403': {description: Not published}

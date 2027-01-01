@@ -1,0 +1,32 @@
+{
+  "weights": [
+    2,
+    5
+  ],
+  "sendAfter": 1,
+  "title": "Hand verification",
+  "worlds": [
+    {
+      "id": "A",
+      "place": "First",
+      "iris": "01",
+      "echo": "10",
+      "link": "clear",
+      "tiles": [
+        "+--+",
+        "-++X"
+      ]
+    },
+    {
+      "id": "B",
+      "place": "Second",
+      "iris": "01",
+      "echo": "10",
+      "link": "clear",
+      "tiles": [
+        "+-++",
+        "-++X"
+      ]
+    }
+  ]
+}

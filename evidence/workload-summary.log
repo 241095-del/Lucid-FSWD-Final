@@ -1,0 +1,22 @@
+{
+  seed: 241095,
+  hardware: {
+    cpus: 9,
+    model: 'AMD EPYC 9V74 80-Core Processor',
+    memory: 10451402752
+  },
+  base: 'http://127.0.0.1:4312',
+  measured: 1500,
+  warmups: 100,
+  clients: 30,
+  p95Live: 143.37075499999992,
+  unexpected: 0,
+  unexpectedRate: 0,
+  mix: {
+    pair: 300,
+    retry: 100,
+    historical: 100,
+    policy: 20,
+    'live-read': 980
+  }
+}

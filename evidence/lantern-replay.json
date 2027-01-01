@@ -1,0 +1,61 @@
+{
+  "phase": "Published",
+  "version": 8,
+  "world": "D",
+  "channel": "iris",
+  "trace": [
+    {
+      "iris": 0,
+      "echo": 0
+    },
+    {
+      "echo": 0,
+      "iris": 1
+    },
+    {
+      "iris": 0,
+      "echo": 1
+    }
+  ],
+  "pending": {},
+  "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+  "kind": "rehearsal",
+  "title": "Lantern Canal",
+  "result": {
+    "total": 7,
+    "broken": false,
+    "eligibleScore": 7,
+    "log": [
+      {
+        "beat": 1,
+        "position": 0,
+        "iris": 0,
+        "echo": 0,
+        "tile": "+",
+        "points": 1,
+        "total": 1,
+        "broken": false
+      },
+      {
+        "beat": 2,
+        "position": 2,
+        "iris": 1,
+        "echo": 0,
+        "tile": "-",
+        "points": 0,
+        "total": 1,
+        "broken": false
+      },
+      {
+        "beat": 3,
+        "position": 1,
+        "iris": 0,
+        "echo": 1,
+        "tile": "+",
+        "points": 6,
+        "total": 7,
+        "broken": false
+      }
+    ]
+  }
+}

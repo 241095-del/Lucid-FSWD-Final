@@ -1,0 +1,54 @@
+{
+  "title": "Generated 241095",
+  "weights": [
+    2,
+    2
+  ],
+  "sendAfter": 1,
+  "worlds": [
+    {
+      "id": "A",
+      "place": "Memory 0",
+      "iris": "01",
+      "echo": "10",
+      "link": "clear",
+      "tiles": [
+        "XXX-",
+        "-XX-"
+      ]
+    },
+    {
+      "id": "B",
+      "place": "Memory 1",
+      "iris": "01",
+      "echo": "10",
+      "link": "lost",
+      "tiles": [
+        "+-XX",
+        "+XX+"
+      ]
+    },
+    {
+      "id": "C",
+      "place": "Memory 2",
+      "iris": "01",
+      "echo": "01",
+      "link": "clear",
+      "tiles": [
+        "X--X",
+        "-++-"
+      ]
+    },
+    {
+      "id": "D",
+      "place": "Memory 3",
+      "iris": "01",
+      "echo": "01",
+      "link": "clear",
+      "tiles": [
+        "XXXX",
+        "-X--"
+      ]
+    }
+  ]
+}

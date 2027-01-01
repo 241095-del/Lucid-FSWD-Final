@@ -1,4 +1,5 @@
 import { MarginNote, Dispatch, Bulletin } from "./mail";
+import { Correction, AtlasRevision } from "./archive";
 import {
   DataSource,
   Entity,
@@ -35,7 +36,15 @@ export class Decision {
 }
 const url = process.env.DATABASE_URL;
 const common = {
-  entities: [Dive, Decision, MarginNote, Dispatch, Bulletin],
+  entities: [
+    Dive,
+    Decision,
+    MarginNote,
+    Dispatch,
+    Bulletin,
+    Correction,
+    AtlasRevision,
+  ],
   synchronize: !url,
 };
 export const db = new DataSource(
@@ -76,26 +85,35 @@ export class Ledger {
       .find({ where: { dive: id }, order: { version: "ASC" } });
   }
   async read(id: string, cut?: number) {
-    const k = "dive:" + id;
+    // Read committed head first; cache entries identify immutable snapshots only.
+    const head =
+      (await db.getRepository(Dive).findOneBy({ id }))?.state ?? opening();
+    const v = cut ?? head.version;
+    if (!Number.isInteger(v) || v < 0 || v > head.version)
+      throw new BadRequestException("Unknown version");
+    const k = "dive:" + id + ":v" + v;
     const cached = cache?.isReady ? await cache.get(k).catch(() => null) : null;
     if (cached) {
       hits.inc({ result: "hit" });
       return JSON.parse(cached);
     }
     hits.inc({ result: "miss" });
-    let state =
-      (await db.getRepository(Dive).findOneBy({ id }))?.state ?? opening();
-    if (cut !== undefined) {
-      if (!Number.isInteger(cut) || cut < 0 || cut > state.version)
-        throw new BadRequestException("Unknown version");
-      state =
-        (await this.events(id)).filter((e) => e.version <= cut).at(-1)
-          ?.snapshot ?? opening();
-    }
-    const data = view(state);
+    const snapshot =
+      v === head.version
+        ? head
+        : v === 0
+          ? opening()
+          : (
+              await db
+                .getRepository(Decision)
+                .findOneBy({ dive: id, version: v })
+            )?.snapshot;
+    if (!snapshot) throw new BadRequestException("Unknown version");
     if (cache?.isReady)
-      await cache.set(k, JSON.stringify(data), { EX: 20 }).catch(() => null);
-    return data;
+      await cache
+        .set(k, JSON.stringify(snapshot), { EX: 20 })
+        .catch(() => null);
+    return snapshot;
   }
   async apply(id: string, c: Command, actor: string) {
     const run = () =>
@@ -113,9 +131,15 @@ export class Ledger {
         const journal = manager.getRepository(Decision);
         const prev = await journal.findOneBy({ dive: id, key: c.key });
         if (prev) {
-          if (prev.actor !== actor || prev.command.action !== c.action)
+          if (
+            prev.actor !== actor ||
+            require("../scripts/strategy.cjs").canonical(prev.command) !==
+              require("../scripts/strategy.cjs").canonical(
+                JSON.parse(JSON.stringify(c)),
+              )
+          )
             throw new ConflictException("Key taken");
-          return view(dive.state);
+          return view(prev.snapshot);
         }
         dive.state = decide(dive.state, c, actor);
         await repo.save(dive);

@@ -1,0 +1,90 @@
+{
+  "original": {
+    "total": 5,
+    "broken": false,
+    "eligibleScore": 5,
+    "firstFracture": null,
+    "log": [
+      {
+        "beat": 1,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "-",
+        "points": 0,
+        "total": 0,
+        "broken": false
+      },
+      {
+        "beat": 2,
+        "iris": 0,
+        "echo": 1,
+        "position": 1,
+        "tile": "+",
+        "points": 5,
+        "total": 5,
+        "broken": false
+      }
+    ]
+  },
+  "changed": {
+    "total": 0,
+    "broken": true,
+    "eligibleScore": null,
+    "firstFracture": {
+      "beat": 2,
+      "reason": "X"
+    },
+    "log": [
+      {
+        "beat": 1,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "-",
+        "points": 0,
+        "total": 0,
+        "broken": false
+      },
+      {
+        "beat": 2,
+        "iris": 1,
+        "echo": 1,
+        "position": 3,
+        "tile": "X",
+        "points": 0,
+        "total": 0,
+        "broken": true
+      }
+    ]
+  },
+  "secondWorld": {
+    "total": 7,
+    "broken": false,
+    "eligibleScore": 7,
+    "firstFracture": null,
+    "log": [
+      {
+        "beat": 1,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "+",
+        "points": 2,
+        "total": 2,
+        "broken": false
+      },
+      {
+        "beat": 2,
+        "iris": 0,
+        "echo": 1,
+        "position": 1,
+        "tile": "+",
+        "points": 5,
+        "total": 7,
+        "broken": false
+      }
+    ]
+  },
+  "explanation": "Both guides' cue strings and actions match. Scoring-only tile differences cannot be observed by either guide until publication. The receiver's authorized message is also identical."
+}

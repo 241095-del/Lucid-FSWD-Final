@@ -1,0 +1,63 @@
+{
+  "status": "certified",
+  "mode": "echo",
+  "amended": false,
+  "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+  "caseOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "count": 60,
+  "explored": 1723,
+  "excluded": 186,
+  "entries": [
+    {
+      "probability": "1",
+      "weight": "1",
+      "policy": {
+        "echo/0//_": 0,
+        "iris/0//_": 0,
+        "echo/00/0/_": 0,
+        "echo/01/0/_": 1,
+        "iris/00/0/_": 0,
+        "iris/01/0/_": 0,
+        "echo/000/00/_": 0,
+        "echo/011/01/_": 0,
+        "iris/000/00/0": 0,
+        "iris/000/00/1": 0,
+        "iris/011/00/0": 0,
+        "iris/011/00/1": 1
+      },
+      "pay": [
+        9,
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "tickets": "1",
+  "worldWeights": [
+    "1",
+    "0",
+    "0",
+    "0"
+  ],
+  "expectations": [
+    "9",
+    "9",
+    "9",
+    "9"
+  ],
+  "value": "9",
+  "upper": "9",
+  "tightWorlds": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "pivots": 1
+}

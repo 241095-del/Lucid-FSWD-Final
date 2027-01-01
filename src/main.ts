@@ -16,6 +16,7 @@ import {
   UnauthorizedException,
   ValidationPipe,
   Header,
+  HttpCode,
 } from "@nestjs/common";
 import { static as files, Request, Response, NextFunction } from "express";
 import { compare, hashSync } from "bcryptjs";
@@ -25,9 +26,20 @@ import { hostname } from "node:os";
 import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
 import { Command, Login, project } from "./dive";
-import { atlas, search, evaluate, mix, Policy } from "./logic";
+import {
+  atlas,
+  search,
+  evaluate,
+  mix,
+  Policy,
+  exactCertificate,
+  atlasRevision,
+} from "./logic";
 import { ForbiddenException } from "@nestjs/common";
 import { MarginNote, Note, visible, Bulletin } from "./mail";
+import { Correction, CorrectionInput, AtlasRevision } from "./archive";
+const strategy = require("../scripts/strategy.cjs");
+const temporal = require("../scripts/temporal.cjs");
 import { Sse, ConflictException } from "@nestjs/common";
 import { timer, concatMap, from } from "rxjs";
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
@@ -102,10 +114,139 @@ class ConsoleApi {
   @Get("atlas") atlas() {
     return atlas;
   }
+  @Post("atlas/import") async importAtlas(
+    @Body() input: { raw: string },
+    @Req() req: Request & { actor: string },
+  ) {
+    if (req.actor !== "keeper") throw new ForbiddenException();
+    if (typeof input?.raw !== "string" || Buffer.byteLength(input.raw) > 65536)
+      throw new BadRequestException("Atlas must be JSON text <=64 KiB");
+    let a;
+    try {
+      a = strategy.validate(JSON.parse(input.raw));
+    } catch (e) {
+      throw new BadRequestException((e as Error).message);
+    }
+    const revision = strategy.revision(a);
+    await db
+      .createQueryBuilder()
+      .insert()
+      .into(AtlasRevision)
+      .values({
+        revision,
+        originalBase64: Buffer.from(input.raw).toString("base64"),
+        canonical: strategy.canonical(a),
+      })
+      .orIgnore()
+      .execute();
+    return {
+      revision,
+      atlas: a,
+      status:
+        "Stored; use ATLAS_FILE on a separate service to perform this revision",
+    };
+  }
+  @Get("atlas/:revision") async getAtlas(@Param("revision") revision: string) {
+    const row = await db.getRepository(AtlasRevision).findOneBy({ revision });
+    if (!row) throw new BadRequestException("Unknown revision");
+    return row;
+  }
+  @Post("dive/:id/corrections") async correction(
+    @Param("id") id: string,
+    @Body() c: CorrectionInput,
+    @Req() req: Request & { actor: string },
+  ) {
+    if (req.actor !== "keeper") throw new ForbiddenException();
+    if ((await this.ledger.read(id)).phase !== "Published")
+      throw new ConflictException("Publish first");
+    if (
+      !atlas.worlds.some((w) => w.id === c.world) ||
+      c.start >= c.end ||
+      c.end > atlas.weights.length + 1 ||
+      c.tiles.length !== c.end - c.start
+    )
+      throw new BadRequestException("Invalid interval/world");
+    return db.transaction(async (manager) => {
+      if (process.env.DATABASE_URL)
+        await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
+          "archive:" + atlasRevision(),
+        ]);
+      const repo = manager.getRepository(Correction),
+        revision = atlasRevision();
+      const last = await repo.find({
+        where: { revision },
+        order: { sequence: "DESC" },
+        take: 1,
+      });
+      const sequence = (last[0]?.sequence || 0) + 1;
+      return repo.save({
+        uid: revision + ":" + sequence,
+        revision,
+        sequence,
+        ...c,
+        author: "keeper",
+      });
+    });
+  }
+  @Get("dive/:id/interpretation") async interpretation(
+    @Param("id") id: string,
+    @Query("sequence") raw = "0",
+    @Query("beat") beat?: string,
+  ) {
+    const s = await this.ledger.read(id);
+    if (s.phase !== "Published") throw new ForbiddenException();
+    const rows = await db.getRepository(Correction).find({
+      where: { revision: atlasRevision() },
+      order: { sequence: "ASC" },
+    });
+    const seq = Number(raw);
+    if (!Number.isInteger(seq) || seq < 0 || seq > (rows.at(-1)?.sequence || 0))
+      throw new BadRequestException("Unknown archive sequence");
+    const r = temporal.interpretation(atlas, s.world, s.trace, rows, seq);
+    if (beat !== undefined) {
+      const b = Number(beat);
+      if (!Number.isInteger(b) || b < 1 || b > s.trace.length)
+        throw new BadRequestException("Unknown beat");
+      return r.log[b - 1];
+    }
+    return r;
+  }
+  @Get("dive/:id/corrected-plan") async correctedPlan(
+    @Param("id") id: string,
+    @Query("sequence") raw = "0",
+    @Query("channel") channel = "silent",
+    @Req() req: Request & { actor: string },
+  ) {
+    if (req.actor !== "keeper") throw new ForbiddenException();
+    const s = await this.ledger.read(id);
+    if (s.phase !== "Published") throw new ForbiddenException();
+    const rows = await db.getRepository(Correction).find({
+      where: { revision: atlasRevision() },
+      order: { sequence: "ASC" },
+    });
+    const seq = Number(raw);
+    if (
+      !Number.isInteger(seq) ||
+      seq < 0 ||
+      seq > (rows.at(-1)?.sequence || 0) ||
+      !["silent", "iris", "echo"].includes(channel)
+    )
+      throw new BadRequestException("Invalid archive sequence/channel");
+    const a = temporal.correctedAtlas(atlas, rows, seq);
+    return strategy.solve(a, channel);
+  }
   @Get("dive/:id/plan") plan(@Query("channel") channel = "silent") {
     if (!["silent", "iris", "echo"].includes(channel))
       throw new BadRequestException("Unknown channel");
     return search(channel);
+  }
+  @Get("dive/:id/certificate") certificate(
+    @Query("channel") channel = "silent",
+    @Query("amended") amended = "false",
+  ) {
+    if (!["silent", "iris", "echo"].includes(channel))
+      throw new BadRequestException("Unknown channel");
+    return exactCertificate(channel, amended === "true");
   }
   @Post("dive/:id/check") check(
     @Body() input: { channel: string; policy: Policy },
@@ -131,6 +272,8 @@ class ConsoleApi {
       .find({ where: { dive: id }, order: { version: "ASC" } });
   }
   @Get("dive/:id/notes") async notes(@Param("id") id: string) {
+    if ((await this.ledger.read(id)).phase !== "Published")
+      throw new ForbiddenException();
     const rows = await db
       .getRepository(MarginNote)
       .find({ where: { dive: id }, order: { uid: "ASC" } });
@@ -141,6 +284,10 @@ class ConsoleApi {
     @Body() note: Note,
     @Req() req: Request & { actor: string },
   ) {
+    if ((await this.ledger.read(id)).phase !== "Published")
+      throw new ForbiddenException();
+    note.text = note.text.trim();
+    if (!note.text) throw new BadRequestException("Empty note");
     const repo = db.getRepository(MarginNote),
       uid = id + ":" + note.tag;
     const prev = await repo.findOneBy({ uid });
@@ -156,24 +303,17 @@ class ConsoleApi {
   }
   @Sse("dive/:id/feed") feed(
     @Param("id") id: string,
-    @Query("after") after = "0",
+    @Req() req: Request & { actor: string },
   ) {
-    let cursor = Number(after);
-    return timer(0, 1500).pipe(
-      concatMap(() => this.ledger.events(id)),
-      concatMap((rows) =>
-        from(
-          rows
-            .filter((e) => e.version > cursor)
-            .map((e) => {
-              cursor = e.version;
-              return {
-                id: String(cursor),
-                data: { version: cursor, action: e.command.action },
-              };
-            }),
-        ),
-      ),
+    let last = "";
+    return timer(0, 800).pipe(
+      concatMap(async () => project(await this.ledger.read(id), req.actor)),
+      concatMap((data) => {
+        const next = JSON.stringify(data);
+        if (next === last) return from([]);
+        last = next;
+        return from([{ id: String(data.version), data }]);
+      }),
     );
   }
   @Get("dive/:id") async state(
@@ -197,7 +337,9 @@ class ConsoleApi {
       throw new ForbiddenException();
     return this.ledger.events(id);
   }
-  @Post("dive/:id") command(
+  @HttpCode(200)
+  @Post("dive/:id")
+  command(
     @Param("id") id: string,
     @Body() c: Command,
     @Req() req: Request & { actor: string },

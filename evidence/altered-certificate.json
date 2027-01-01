@@ -1,0 +1,127 @@
+{
+  "status": "certified",
+  "mode": "silent",
+  "amended": false,
+  "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+  "caseOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "count": 32,
+  "explored": 811,
+  "excluded": 138,
+  "entries": [
+    {
+      "probability": "1/4",
+      "weight": "1",
+      "policy": {
+        "echo/0//_": 0,
+        "iris/0//_": 0,
+        "echo/00/0/_": 0,
+        "echo/01/0/_": 0,
+        "iris/00/0/_": 0,
+        "iris/01/0/_": 0,
+        "echo/000/00/_": 0,
+        "echo/011/00/_": 0,
+        "iris/000/00/_": 0,
+        "iris/011/00/_": 0
+      },
+      "pay": [
+        9,
+        9,
+        9,
+        3
+      ]
+    },
+    {
+      "probability": "1/4",
+      "weight": "1",
+      "policy": {
+        "echo/0//_": 0,
+        "iris/0//_": 0,
+        "echo/00/0/_": 0,
+        "echo/01/0/_": 0,
+        "iris/00/0/_": 0,
+        "iris/01/0/_": 0,
+        "echo/000/00/_": 0,
+        "echo/011/00/_": 0,
+        "iris/000/00/_": 0,
+        "iris/011/00/_": 1
+      },
+      "pay": [
+        9,
+        9,
+        3,
+        9
+      ]
+    },
+    {
+      "probability": "1/4",
+      "weight": "1",
+      "policy": {
+        "echo/0//_": 0,
+        "iris/0//_": 0,
+        "echo/00/0/_": 0,
+        "echo/01/0/_": 0,
+        "iris/00/0/_": 0,
+        "iris/01/0/_": 0,
+        "echo/000/00/_": 0,
+        "echo/011/00/_": 1,
+        "iris/000/00/_": 0,
+        "iris/011/00/_": 0
+      },
+      "pay": [
+        9,
+        3,
+        9,
+        9
+      ]
+    },
+    {
+      "probability": "1/4",
+      "weight": "1",
+      "policy": {
+        "echo/0//_": 0,
+        "iris/0//_": 0,
+        "echo/00/0/_": 0,
+        "echo/01/0/_": 0,
+        "iris/00/0/_": 0,
+        "iris/01/0/_": 0,
+        "echo/000/00/_": 0,
+        "echo/011/00/_": 1,
+        "iris/000/00/_": 1,
+        "iris/011/00/_": 0
+      },
+      "pay": [
+        3,
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "tickets": "4",
+  "worldWeights": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+  ],
+  "expectations": [
+    "15/2",
+    "15/2",
+    "15/2",
+    "15/2"
+  ],
+  "value": "9",
+  "upper": "15/2",
+  "tightWorlds": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "pivots": 4
+}

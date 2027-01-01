@@ -1,0 +1,182 @@
+{
+  "sharedGuarantee": "15/2",
+  "entries": [
+    {
+      "irisTicket": 0,
+      "echoTicket": 0,
+      "safe": true,
+      "pay": [
+        9,
+        9,
+        9,
+        3
+      ]
+    },
+    {
+      "irisTicket": 0,
+      "echoTicket": 1,
+      "safe": true,
+      "pay": [
+        9,
+        9,
+        9,
+        3
+      ]
+    },
+    {
+      "irisTicket": 0,
+      "echoTicket": 2,
+      "safe": true,
+      "pay": [
+        9,
+        3,
+        9,
+        9
+      ]
+    },
+    {
+      "irisTicket": 0,
+      "echoTicket": 3,
+      "safe": true,
+      "pay": [
+        9,
+        3,
+        9,
+        9
+      ]
+    },
+    {
+      "irisTicket": 1,
+      "echoTicket": 0,
+      "safe": true,
+      "pay": [
+        9,
+        9,
+        3,
+        9
+      ]
+    },
+    {
+      "irisTicket": 1,
+      "echoTicket": 1,
+      "safe": true,
+      "pay": [
+        9,
+        9,
+        3,
+        9
+      ]
+    },
+    {
+      "irisTicket": 1,
+      "echoTicket": 2,
+      "safe": true,
+      "pay": [
+        9,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "irisTicket": 1,
+      "echoTicket": 3,
+      "safe": true,
+      "pay": [
+        9,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "irisTicket": 2,
+      "echoTicket": 0,
+      "safe": true,
+      "pay": [
+        9,
+        9,
+        9,
+        3
+      ]
+    },
+    {
+      "irisTicket": 2,
+      "echoTicket": 1,
+      "safe": true,
+      "pay": [
+        9,
+        9,
+        9,
+        3
+      ]
+    },
+    {
+      "irisTicket": 2,
+      "echoTicket": 2,
+      "safe": true,
+      "pay": [
+        9,
+        3,
+        9,
+        9
+      ]
+    },
+    {
+      "irisTicket": 2,
+      "echoTicket": 3,
+      "safe": true,
+      "pay": [
+        9,
+        3,
+        9,
+        9
+      ]
+    },
+    {
+      "irisTicket": 3,
+      "echoTicket": 0,
+      "safe": true,
+      "pay": [
+        3,
+        3,
+        9,
+        3
+      ]
+    },
+    {
+      "irisTicket": 3,
+      "echoTicket": 1,
+      "safe": true,
+      "pay": [
+        3,
+        3,
+        9,
+        3
+      ]
+    },
+    {
+      "irisTicket": 3,
+      "echoTicket": 2,
+      "safe": true,
+      "pay": [
+        3,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "irisTicket": 3,
+      "echoTicket": 3,
+      "safe": true,
+      "pay": [
+        3,
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "explanation": "Crossing desks' tables is not the same lottery; incompatible history rows may become reachable or fracture."
+}

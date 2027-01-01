@@ -33,10 +33,13 @@ async function field(actions, id) {
   if (s.version !== 0) throw Error("Choose an unopened dive");
   for (const cmd of actions) {
     const role = cmd.seat || "keeper";
+    const own = await request(path, tokens[role]);
     s = await request(path, tokens[role], {
       ...cmd,
       key: crypto.randomUUID(),
-      version: s.version,
+      ...(cmd.action === "choose"
+        ? { beat: own.beat }
+        : { version: own.version }),
     });
   }
   const rows = await request(path + "/events", tokens.keeper);

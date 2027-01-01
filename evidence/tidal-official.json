@@ -1,0 +1,1639 @@
+{
+  "published": {
+    "phase": "Published",
+    "version": 8,
+    "world": "L",
+    "channel": "iris",
+    "trace": [
+      {
+        "iris": 0,
+        "echo": 0
+      },
+      {
+        "iris": 1,
+        "echo": 1
+      },
+      {
+        "iris": 0,
+        "echo": 0
+      }
+    ],
+    "pending": {},
+    "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+    "kind": "official",
+    "drawn": {
+      "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+      "index": "0",
+      "start": "0",
+      "end": "1",
+      "total": "2",
+      "testMode": true,
+      "policy": {
+        "echo/0//_": 0,
+        "iris/0//_": 0,
+        "iris/1//_": 0,
+        "echo/1//_": 0,
+        "iris/00/0/_": 1,
+        "echo/01/0/?": 1,
+        "echo/10/0/0": 0,
+        "iris/11/0/_": 0,
+        "echo/00/0/0": 0,
+        "echo/00/0/?": 0,
+        "echo/01/0/0": 0,
+        "iris/10/0/_": 0,
+        "iris/001/01/_": 0,
+        "echo/010/01/?": 0,
+        "echo/101/00/0": 1,
+        "iris/110/00/_": 0,
+        "echo/001/00/0": 0,
+        "echo/001/00/?": 0,
+        "echo/010/00/0": 0,
+        "iris/101/00/_": 1
+      },
+      "certificate": {
+        "status": "certified",
+        "mode": "iris",
+        "amended": false,
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "caseOrder": [
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R"
+        ],
+        "count": 364,
+        "explored": 240099,
+        "excluded": 49836,
+        "entries": [
+          {
+            "probability": "1/2",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "iris/1//_": 0,
+              "echo/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/01/0/?": 1,
+              "echo/10/0/0": 0,
+              "iris/11/0/_": 0,
+              "echo/00/0/0": 0,
+              "echo/00/0/?": 0,
+              "echo/01/0/0": 0,
+              "iris/10/0/_": 0,
+              "iris/001/01/_": 0,
+              "echo/010/01/?": 0,
+              "echo/101/00/0": 1,
+              "iris/110/00/_": 0,
+              "echo/001/00/0": 0,
+              "echo/001/00/?": 0,
+              "echo/010/00/0": 0,
+              "iris/101/00/_": 1
+            },
+            "pay": [
+              10,
+              7,
+              10,
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "probability": "1/2",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "iris/1//_": 0,
+              "echo/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/01/0/?": 1,
+              "echo/10/0/0": 0,
+              "iris/11/0/_": 0,
+              "echo/00/0/0": 0,
+              "echo/00/0/?": 0,
+              "echo/01/0/0": 0,
+              "iris/10/0/_": 0,
+              "iris/001/01/_": 0,
+              "echo/010/01/?": 1,
+              "echo/101/00/0": 1,
+              "iris/110/00/_": 0,
+              "echo/001/00/0": 0,
+              "echo/001/00/?": 0,
+              "echo/010/00/0": 0,
+              "iris/101/00/_": 1
+            },
+            "pay": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              7
+            ]
+          }
+        ],
+        "tickets": "2",
+        "worldWeights": [
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1/2"
+        ],
+        "expectations": [
+          "10",
+          "17/2",
+          "10",
+          "10",
+          "10",
+          "10",
+          "17/2"
+        ],
+        "value": "17/2",
+        "upper": "17/2",
+        "tightWorlds": [
+          "L",
+          "R"
+        ],
+        "pivots": 2
+      }
+    },
+    "title": "The Rooms Below the Tide",
+    "result": {
+      "total": 7,
+      "broken": false,
+      "eligibleScore": 7,
+      "log": [
+        {
+          "beat": 1,
+          "position": 0,
+          "iris": 0,
+          "echo": 0,
+          "tile": "+",
+          "points": 2,
+          "total": 2,
+          "broken": false
+        },
+        {
+          "beat": 2,
+          "position": 3,
+          "iris": 1,
+          "echo": 1,
+          "tile": "+",
+          "points": 5,
+          "total": 7,
+          "broken": false
+        },
+        {
+          "beat": 3,
+          "position": 0,
+          "iris": 0,
+          "echo": 0,
+          "tile": "-",
+          "points": 0,
+          "total": 7,
+          "broken": false
+        }
+      ]
+    }
+  },
+  "journal": [
+    {
+      "seq": 1,
+      "dive": "tidal-official",
+      "version": 1,
+      "actor": "keeper",
+      "key": "open",
+      "command": {
+        "key": "open",
+        "version": 0,
+        "kind": "official",
+        "ticketIndex": "0",
+        "action": "open",
+        "world": "L",
+        "channel": "iris"
+      },
+      "snapshot": {
+        "phase": "Dreaming",
+        "version": 1,
+        "world": "L",
+        "channel": "iris",
+        "trace": [],
+        "pending": {},
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.079Z"
+    },
+    {
+      "seq": 2,
+      "dive": "tidal-official",
+      "version": 2,
+      "actor": "iris",
+      "key": "iris1",
+      "command": {
+        "key": "iris1",
+        "beat": 1,
+        "action": "choose",
+        "seat": "iris",
+        "bit": 0
+      },
+      "snapshot": {
+        "phase": "Dreaming",
+        "version": 2,
+        "world": "L",
+        "channel": "iris",
+        "trace": [],
+        "pending": {
+          "iris": 0
+        },
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.282Z"
+    },
+    {
+      "seq": 3,
+      "dive": "tidal-official",
+      "version": 3,
+      "actor": "echo",
+      "key": "echo1",
+      "command": {
+        "key": "echo1",
+        "beat": 1,
+        "action": "choose",
+        "seat": "echo",
+        "bit": 0
+      },
+      "snapshot": {
+        "phase": "Dreaming",
+        "version": 3,
+        "world": "L",
+        "channel": "iris",
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "pending": {},
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.315Z"
+    },
+    {
+      "seq": 4,
+      "dive": "tidal-official",
+      "version": 4,
+      "actor": "iris",
+      "key": "iris2",
+      "command": {
+        "key": "iris2",
+        "beat": 2,
+        "action": "choose",
+        "seat": "iris",
+        "bit": 1
+      },
+      "snapshot": {
+        "phase": "Dreaming",
+        "version": 4,
+        "world": "L",
+        "channel": "iris",
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "pending": {
+          "iris": 1
+        },
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.349Z"
+    },
+    {
+      "seq": 5,
+      "dive": "tidal-official",
+      "version": 5,
+      "actor": "echo",
+      "key": "echo2",
+      "command": {
+        "key": "echo2",
+        "beat": 2,
+        "action": "choose",
+        "seat": "echo",
+        "bit": 1
+      },
+      "snapshot": {
+        "phase": "Dreaming",
+        "version": 5,
+        "world": "L",
+        "channel": "iris",
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 1,
+            "echo": 1
+          }
+        ],
+        "pending": {},
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.359Z"
+    },
+    {
+      "seq": 6,
+      "dive": "tidal-official",
+      "version": 6,
+      "actor": "iris",
+      "key": "iris3",
+      "command": {
+        "key": "iris3",
+        "beat": 3,
+        "action": "choose",
+        "seat": "iris",
+        "bit": 0
+      },
+      "snapshot": {
+        "phase": "Dreaming",
+        "version": 6,
+        "world": "L",
+        "channel": "iris",
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 1,
+            "echo": 1
+          }
+        ],
+        "pending": {
+          "iris": 0
+        },
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.386Z"
+    },
+    {
+      "seq": 7,
+      "dive": "tidal-official",
+      "version": 7,
+      "actor": "echo",
+      "key": "echo3",
+      "command": {
+        "key": "echo3",
+        "beat": 3,
+        "action": "choose",
+        "seat": "echo",
+        "bit": 0
+      },
+      "snapshot": {
+        "phase": "Awake",
+        "version": 7,
+        "world": "L",
+        "channel": "iris",
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 1,
+            "echo": 1
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "pending": {},
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.396Z"
+    },
+    {
+      "seq": 8,
+      "dive": "tidal-official",
+      "version": 8,
+      "actor": "keeper",
+      "key": "publish",
+      "command": {
+        "key": "publish",
+        "version": 7,
+        "action": "publish"
+      },
+      "snapshot": {
+        "phase": "Published",
+        "version": 8,
+        "world": "L",
+        "channel": "iris",
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 1,
+            "echo": 1
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "pending": {},
+        "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+        "kind": "official",
+        "drawn": {
+          "id": "fd3dce62-6d72-49ca-a510-552a409d0e2c",
+          "index": "0",
+          "start": "0",
+          "end": "1",
+          "total": "2",
+          "testMode": true,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "iris/1//_": 0,
+            "echo/1//_": 0,
+            "iris/00/0/_": 1,
+            "echo/01/0/?": 1,
+            "echo/10/0/0": 0,
+            "iris/11/0/_": 0,
+            "echo/00/0/0": 0,
+            "echo/00/0/?": 0,
+            "echo/01/0/0": 0,
+            "iris/10/0/_": 0,
+            "iris/001/01/_": 0,
+            "echo/010/01/?": 0,
+            "echo/101/00/0": 1,
+            "iris/110/00/_": 0,
+            "echo/001/00/0": 0,
+            "echo/001/00/?": 0,
+            "echo/010/00/0": 0,
+            "iris/101/00/_": 1
+          },
+          "certificate": {
+            "status": "certified",
+            "mode": "iris",
+            "amended": false,
+            "revision": "e96e62142078ad90f1b27664cb961f5e54e6f66661525c5da8f7cca7082f907d",
+            "caseOrder": [
+              "K",
+              "L",
+              "M",
+              "N",
+              "P",
+              "Q",
+              "R"
+            ],
+            "count": 364,
+            "explored": 240099,
+            "excluded": 49836,
+            "entries": [
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 0,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  7,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "probability": "1/2",
+                "weight": "1",
+                "policy": {
+                  "echo/0//_": 0,
+                  "iris/0//_": 0,
+                  "iris/1//_": 0,
+                  "echo/1//_": 0,
+                  "iris/00/0/_": 1,
+                  "echo/01/0/?": 1,
+                  "echo/10/0/0": 0,
+                  "iris/11/0/_": 0,
+                  "echo/00/0/0": 0,
+                  "echo/00/0/?": 0,
+                  "echo/01/0/0": 0,
+                  "iris/10/0/_": 0,
+                  "iris/001/01/_": 0,
+                  "echo/010/01/?": 1,
+                  "echo/101/00/0": 1,
+                  "iris/110/00/_": 0,
+                  "echo/001/00/0": 0,
+                  "echo/001/00/?": 0,
+                  "echo/010/00/0": 0,
+                  "iris/101/00/_": 1
+                },
+                "pay": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  7
+                ]
+              }
+            ],
+            "tickets": "2",
+            "worldWeights": [
+              "0",
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "expectations": [
+              "10",
+              "17/2",
+              "10",
+              "10",
+              "10",
+              "10",
+              "17/2"
+            ],
+            "value": "17/2",
+            "upper": "17/2",
+            "tightWorlds": [
+              "L",
+              "R"
+            ],
+            "pivots": 2
+          }
+        }
+      },
+      "at": "2027-01-01T10:20:15.414Z"
+    }
+  ]
+}

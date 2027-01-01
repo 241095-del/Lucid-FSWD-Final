@@ -1,0 +1,23 @@
+[
+  {
+    "dive": "browser-1798799354-0",
+    "channel": "silent",
+    "threeIndependentContexts": true,
+    "published": true,
+    "points": 7
+  },
+  {
+    "dive": "browser-1798799359-1",
+    "channel": "iris",
+    "threeIndependentContexts": true,
+    "published": true,
+    "points": 7
+  },
+  {
+    "dive": "browser-1798799364-2",
+    "channel": "echo",
+    "threeIndependentContexts": true,
+    "published": true,
+    "points": 7
+  }
+]

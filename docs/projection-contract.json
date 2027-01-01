@@ -1,0 +1,9 @@
+{
+  "asleepAll":["phase","version","title"],
+  "privateGuide":["version","phase","channel","title","beat","submitted","signal","revision","kind","prescribed","localPolicy"],
+  "signal":["prefix","own","message","key"],
+  "keeper":["phase","version","world","channel","trace","pending","title","result","revision","kind","drawn"],
+  "published":["phase","version","world","channel","trace","pending","title","result","revision","kind","drawn"],
+  "forbiddenGuideBeforePublication":["world","trace","pending","result","drawn"],
+  "notes":"Guide version is a derived local progress reference. Feed sends changed permitted snapshots only; journal is protected until publication. No full automated observation-equivalence audit is claimed."
+}

@@ -1,0 +1,161 @@
+evidence/lantern-silent.json
+{
+  "accepted": true,
+  "value": "15/2",
+  "caseOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "visited": 347,
+  "pruned": 174
+}
+evidence/lantern-iris.json
+{
+  "accepted": true,
+  "value": "9",
+  "caseOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "visited": 1,
+  "pruned": 1
+}
+evidence/lantern-echo.json
+{
+  "accepted": true,
+  "value": "9",
+  "caseOrder": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "visited": 1,
+  "pruned": 1
+}
+evidence/lantern-iris-amended.json
+{
+  "accepted": true,
+  "value": "15/2",
+  "caseOrder": [
+    "A:clear",
+    "A:lost",
+    "B:clear",
+    "B:lost",
+    "C:clear",
+    "C:lost",
+    "D:clear",
+    "D:lost"
+  ],
+  "visited": 1083,
+  "pruned": 542
+}
+evidence/lantern-echo-amended.json
+{
+  "accepted": true,
+  "value": "15/2",
+  "caseOrder": [
+    "A:clear",
+    "A:lost",
+    "B:clear",
+    "B:lost",
+    "C:clear",
+    "C:lost",
+    "D:clear",
+    "D:lost"
+  ],
+  "visited": 1363,
+  "pruned": 682
+}
+evidence/tidal-silent.json
+{
+  "accepted": true,
+  "value": "25/3",
+  "caseOrder": [
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R"
+  ],
+  "visited": 895,
+  "pruned": 448
+}
+evidence/tidal-iris.json
+{
+  "accepted": true,
+  "value": "17/2",
+  "caseOrder": [
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R"
+  ],
+  "visited": 319,
+  "pruned": 160
+}
+evidence/tidal-echo.json
+{
+  "accepted": true,
+  "value": "17/2",
+  "caseOrder": [
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R"
+  ],
+  "visited": 823,
+  "pruned": 412
+}
+evidence/tidal-iris-amended.json
+{
+  "accepted": true,
+  "value": "25/3",
+  "caseOrder": [
+    "K:clear",
+    "K:lost",
+    "L:lost",
+    "M:clear",
+    "M:lost",
+    "N:clear",
+    "N:lost",
+    "P:lost",
+    "Q:clear",
+    "Q:lost",
+    "R:lost"
+  ],
+  "visited": 2751,
+  "pruned": 1376
+}
+evidence/tidal-echo-amended.json
+{
+  "accepted": true,
+  "value": "25/3",
+  "caseOrder": [
+    "K:clear",
+    "K:lost",
+    "L:lost",
+    "M:clear",
+    "M:lost",
+    "N:clear",
+    "N:lost",
+    "P:lost",
+    "Q:clear",
+    "Q:lost",
+    "R:lost"
+  ],
+  "visited": 4935,
+  "pruned": 2468
+}

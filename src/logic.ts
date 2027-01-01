@@ -43,9 +43,18 @@ export function score(w: World, trace: Frame[]) {
     lastMiss = tile === "-";
     const points = tile === "+" ? atlas.weights[i] : 0;
     total += points;
-    return { beat: i + 1, tile, points, total, broken };
+    return {
+      beat: i + 1,
+      position: iris * 2 + echo,
+      iris,
+      echo,
+      tile,
+      points,
+      total,
+      broken,
+    };
   });
-  return { total, broken, log };
+  return { total, broken, eligibleScore: broken ? null : total, log };
 }
 export function play(w: World, p: Policy, channel: string) {
   const trace: Frame[] = [],
@@ -64,10 +73,12 @@ export function play(w: World, p: Policy, channel: string) {
   return { need: null, trace, keys, ...score(w, trace) };
 }
 export function evaluate(p: Policy, channel: string) {
-  const rows = atlas.worlds.map((w) => ({
-    world: w.id,
-    ...play(w, p, channel),
-  }));
+  const rows = [...atlas.worlds]
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((w) => ({
+      world: w.id,
+      ...play(w, p, channel),
+    }));
   const pay = rows.map((r) => r.total);
   return {
     rows,
@@ -77,55 +88,48 @@ export function evaluate(p: Policy, channel: string) {
     sum: pay.reduce((x, y) => x + y, 0),
   };
 }
+const strategy = require("../scripts/strategy.cjs");
+strategy.validate(atlas);
 export function search(channel: string) {
-  const table: Policy = {},
-    front = new Map<string, Policy>();
-  let explored = 0;
-  function branch() {
-    explored++;
-    for (const w of atlas.worlds) {
-      const r = play(w, table, channel);
-      if (r.broken) return;
-      if (r.need) {
-        for (const v of [0, 1]) {
-          table[r.need] = v;
-          branch();
-        }
-        delete table[r.need];
-        return;
-      }
-    }
-    const result = evaluate(table, channel);
-    const id = result.pay
-      .slice()
-      .sort((a, b) => a - b)
-      .join(",");
-    if (!front.has(id)) front.set(id, { ...table });
-  }
-  branch();
-  const candidates = [...front.values()].map((policy) => ({
-    policy,
-    ...evaluate(policy, channel),
-  }));
-  candidates.sort((a, b) => b.floor - a.floor || b.sum - a.sum);
-  return { explored, count: front.size, leaders: candidates.slice(0, 12) };
+  const { catalogue, ...result } = strategy.enumerate(atlas, channel);
+  return result;
+}
+export function exactCertificate(channel: string, amended = false) {
+  return strategy.solve(atlas, channel, amended);
+}
+export function atlasRevision() {
+  return strategy.revision(atlas);
 }
 export function mix(
   entries: { weight: number; policy: Policy }[],
   channel: string,
 ) {
   if (
+    !["silent", "iris", "echo"].includes(channel) ||
+    !Array.isArray(entries) ||
     !entries.length ||
-    entries.some((a) => !Number.isInteger(a.weight) || a.weight <= 0)
+    entries.some(
+      (e) =>
+        !Number.isSafeInteger(e.weight) ||
+        e.weight <= 0 ||
+        !strategy.evaluate(atlas, e.policy, channel).safe,
+    )
   )
-    throw new BadRequestException("Positive integral shares required");
+    throw new BadRequestException(
+      "Safe complete policies and positive integer shares required",
+    );
   const n = entries.reduce((s, e) => s + e.weight, 0);
-  const pay = atlas.worlds.map(
-    (w) =>
-      entries.reduce(
-        (v, e) => v + play(w, e.policy, channel).total * e.weight,
-        0,
-      ) / n,
-  );
+  if (!Number.isSafeInteger(n))
+    throw new BadRequestException("Too many tickets");
+  const pay = strategy
+    .cases(atlas)
+    .map(
+      (w: World) =>
+        entries.reduce(
+          (v, e) =>
+            v + strategy.simulate(atlas, w, e.policy, channel).total * e.weight,
+          0,
+        ) / n,
+    );
   return { pay, floor: Math.min(...pay), shares: n };
 }

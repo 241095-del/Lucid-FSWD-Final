@@ -39,6 +39,11 @@ services:
     command: ["node","dist/worker.js"]
     healthcheck:
       disable: true
+  loom2:
+    <<: *api
+    command: ["node","dist/worker.js"]
+    healthcheck:
+      disable: true
   east: *api
   west: *api
   edge:

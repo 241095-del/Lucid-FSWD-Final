@@ -1,0 +1,1088 @@
+{
+  "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+  "keeper": [
+    {
+      "world": "A",
+      "best": {
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "total": 9,
+        "broken": false,
+        "eligibleScore": 9,
+        "firstFracture": null,
+        "log": [
+          {
+            "beat": 1,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 1,
+            "total": 1,
+            "broken": false
+          },
+          {
+            "beat": 2,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 2,
+            "total": 3,
+            "broken": false
+          },
+          {
+            "beat": 3,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 6,
+            "total": 9,
+            "broken": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "B",
+      "best": {
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "total": 9,
+        "broken": false,
+        "eligibleScore": 9,
+        "firstFracture": null,
+        "log": [
+          {
+            "beat": 1,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 1,
+            "total": 1,
+            "broken": false
+          },
+          {
+            "beat": 2,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 2,
+            "total": 3,
+            "broken": false
+          },
+          {
+            "beat": 3,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 6,
+            "total": 9,
+            "broken": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "C",
+      "best": {
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ],
+        "total": 9,
+        "broken": false,
+        "eligibleScore": 9,
+        "firstFracture": null,
+        "log": [
+          {
+            "beat": 1,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 1,
+            "total": 1,
+            "broken": false
+          },
+          {
+            "beat": 2,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 2,
+            "total": 3,
+            "broken": false
+          },
+          {
+            "beat": 3,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 6,
+            "total": 9,
+            "broken": false
+          }
+        ]
+      }
+    },
+    {
+      "world": "D",
+      "best": {
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 1
+          }
+        ],
+        "total": 9,
+        "broken": false,
+        "eligibleScore": 9,
+        "firstFracture": null,
+        "log": [
+          {
+            "beat": 1,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 1,
+            "total": 1,
+            "broken": false
+          },
+          {
+            "beat": 2,
+            "iris": 0,
+            "echo": 0,
+            "position": 0,
+            "tile": "+",
+            "points": 2,
+            "total": 3,
+            "broken": false
+          },
+          {
+            "beat": 3,
+            "iris": 0,
+            "echo": 1,
+            "position": 1,
+            "tile": "+",
+            "points": 6,
+            "total": 9,
+            "broken": false
+          }
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "mode": "silent",
+      "search": {
+        "mode": "silent",
+        "amended": false,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explored": 811,
+        "excluded": 138,
+        "leaves": 320,
+        "count": 32,
+        "ms": 20.836315000000013,
+        "heapBytes": 8535328,
+        "best": {
+          "pay": [
+            9,
+            9,
+            9,
+            3
+          ],
+          "floor": 3,
+          "sum": 30,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "echo/00/0/_": 0,
+            "echo/01/0/_": 0,
+            "iris/00/0/_": 0,
+            "iris/01/0/_": 0,
+            "echo/000/00/_": 0,
+            "echo/011/00/_": 0,
+            "iris/000/00/_": 0,
+            "iris/011/00/_": 0
+          },
+          "canonical": "echo/0//_=0\necho/00/0/_=0\necho/000/00/_=0\necho/01/0/_=0\necho/011/00/_=0\niris/0//_=0\niris/00/0/_=0\niris/000/00/_=0\niris/01/0/_=0\niris/011/00/_=0",
+          "floorWorlds": [
+            "D"
+          ]
+        }
+      },
+      "certificate": {
+        "status": "certified",
+        "mode": "silent",
+        "amended": false,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "count": 32,
+        "explored": 811,
+        "excluded": 138,
+        "entries": [
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 0,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/00/_": 0,
+              "iris/000/00/_": 0,
+              "iris/011/00/_": 0
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              3
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 0,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/00/_": 0,
+              "iris/000/00/_": 0,
+              "iris/011/00/_": 1
+            },
+            "pay": [
+              9,
+              9,
+              3,
+              9
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 0,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/00/_": 1,
+              "iris/000/00/_": 0,
+              "iris/011/00/_": 0
+            },
+            "pay": [
+              9,
+              3,
+              9,
+              9
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 0,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/00/_": 1,
+              "iris/000/00/_": 1,
+              "iris/011/00/_": 0
+            },
+            "pay": [
+              3,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "tickets": "4",
+        "worldWeights": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "expectations": [
+          "15/2",
+          "15/2",
+          "15/2",
+          "15/2"
+        ],
+        "value": "15/2",
+        "upper": "15/2",
+        "tightWorlds": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "pivots": 4
+      }
+    },
+    {
+      "mode": "iris",
+      "search": {
+        "mode": "iris",
+        "amended": false,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explored": 1847,
+        "excluded": 310,
+        "leaves": 752,
+        "count": 60,
+        "ms": 13.011783999999977,
+        "heapBytes": 9725976,
+        "best": {
+          "pay": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "floor": 9,
+          "sum": 36,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "echo/00/0/_": 1,
+            "echo/01/0/_": 1,
+            "iris/00/0/_": 0,
+            "iris/01/0/_": 1,
+            "iris/000/00/_": 0,
+            "iris/011/01/_": 0,
+            "echo/000/01/0": 0,
+            "echo/000/01/1": 0,
+            "echo/011/01/0": 0,
+            "echo/011/01/1": 1
+          },
+          "canonical": "echo/0//_=0\necho/00/0/_=1\necho/000/01/0=0\necho/000/01/1=0\necho/01/0/_=1\necho/011/01/0=0\necho/011/01/1=1\niris/0//_=0\niris/00/0/_=0\niris/000/00/_=0\niris/01/0/_=1\niris/011/01/_=0",
+          "floorWorlds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      },
+      "certificate": {
+        "status": "certified",
+        "mode": "iris",
+        "amended": false,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "count": 60,
+        "explored": 1847,
+        "excluded": 310,
+        "entries": [
+          {
+            "probability": "1",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 1,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 1,
+              "iris/000/00/_": 0,
+              "iris/011/01/_": 0,
+              "echo/000/01/0": 0,
+              "echo/000/01/1": 0,
+              "echo/011/01/0": 0,
+              "echo/011/01/1": 1
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "tickets": "1",
+        "worldWeights": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "expectations": [
+          "9",
+          "9",
+          "9",
+          "9"
+        ],
+        "value": "9",
+        "upper": "9",
+        "tightWorlds": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "pivots": 1
+      }
+    },
+    {
+      "mode": "echo",
+      "search": {
+        "mode": "echo",
+        "amended": false,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "explored": 1723,
+        "excluded": 186,
+        "leaves": 752,
+        "count": 60,
+        "ms": 6.868526000000003,
+        "heapBytes": 9947840,
+        "best": {
+          "pay": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "floor": 9,
+          "sum": 36,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "echo/00/0/_": 0,
+            "echo/01/0/_": 1,
+            "iris/00/0/_": 0,
+            "iris/01/0/_": 0,
+            "echo/000/00/_": 0,
+            "echo/011/01/_": 0,
+            "iris/000/00/0": 0,
+            "iris/000/00/1": 0,
+            "iris/011/00/0": 0,
+            "iris/011/00/1": 1
+          },
+          "canonical": "echo/0//_=0\necho/00/0/_=0\necho/000/00/_=0\necho/01/0/_=1\necho/011/01/_=0\niris/0//_=0\niris/00/0/_=0\niris/000/00/0=0\niris/000/00/1=0\niris/01/0/_=0\niris/011/00/0=0\niris/011/00/1=1",
+          "floorWorlds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      },
+      "certificate": {
+        "status": "certified",
+        "mode": "echo",
+        "amended": false,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "count": 60,
+        "explored": 1723,
+        "excluded": 186,
+        "entries": [
+          {
+            "probability": "1",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/01/_": 0,
+              "iris/000/00/0": 0,
+              "iris/000/00/1": 0,
+              "iris/011/00/0": 0,
+              "iris/011/00/1": 1
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "tickets": "1",
+        "worldWeights": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "expectations": [
+          "9",
+          "9",
+          "9",
+          "9"
+        ],
+        "value": "9",
+        "upper": "9",
+        "tightWorlds": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "pivots": 1
+      }
+    },
+    {
+      "mode": "iris",
+      "amended": true,
+      "search": {
+        "mode": "iris",
+        "amended": true,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A:clear",
+          "A:lost",
+          "B:clear",
+          "B:lost",
+          "C:clear",
+          "C:lost",
+          "D:clear",
+          "D:lost"
+        ],
+        "explored": 5179,
+        "excluded": 602,
+        "leaves": 2272,
+        "count": 280,
+        "ms": 35.54223799999997,
+        "heapBytes": 9752856,
+        "best": {
+          "pay": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            3
+          ],
+          "floor": 3,
+          "sum": 66,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "echo/00/0/_": 1,
+            "echo/01/0/_": 1,
+            "iris/00/0/_": 0,
+            "iris/01/0/_": 1,
+            "iris/000/00/_": 0,
+            "iris/011/01/_": 0,
+            "echo/000/01/?": 0,
+            "echo/011/01/?": 0,
+            "echo/000/01/0": 0,
+            "echo/000/01/1": 0,
+            "echo/011/01/0": 0,
+            "echo/011/01/1": 1
+          },
+          "canonical": "echo/0//_=0\necho/00/0/_=1\necho/000/01/0=0\necho/000/01/1=0\necho/000/01/?=0\necho/01/0/_=1\necho/011/01/0=0\necho/011/01/1=1\necho/011/01/?=0\niris/0//_=0\niris/00/0/_=0\niris/000/00/_=0\niris/01/0/_=1\niris/011/01/_=0",
+          "floorWorlds": [
+            "D:lost"
+          ]
+        }
+      },
+      "certificate": {
+        "status": "certified",
+        "mode": "iris",
+        "amended": true,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A:clear",
+          "A:lost",
+          "B:clear",
+          "B:lost",
+          "C:clear",
+          "C:lost",
+          "D:clear",
+          "D:lost"
+        ],
+        "count": 280,
+        "explored": 5179,
+        "excluded": 602,
+        "entries": [
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 1,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 1,
+              "iris/000/00/_": 0,
+              "iris/011/01/_": 0,
+              "echo/000/01/?": 0,
+              "echo/011/01/?": 0,
+              "echo/000/01/0": 0,
+              "echo/000/01/1": 0,
+              "echo/011/01/0": 0,
+              "echo/011/01/1": 1
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              3
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 1,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 1,
+              "iris/000/00/_": 0,
+              "iris/011/01/_": 0,
+              "echo/000/01/?": 0,
+              "echo/011/01/?": 1,
+              "echo/000/01/0": 0,
+              "echo/000/01/1": 0,
+              "echo/011/01/0": 0,
+              "echo/011/01/1": 1
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              3,
+              9,
+              9,
+              9,
+              9
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 1,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 1,
+              "iris/000/00/_": 0,
+              "iris/011/01/_": 1,
+              "echo/000/01/?": 0,
+              "echo/011/01/?": 0,
+              "echo/000/01/0": 0,
+              "echo/000/01/1": 1,
+              "echo/011/01/0": 0,
+              "echo/011/01/1": 0
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              9,
+              9,
+              3,
+              9,
+              9
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 1,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 1,
+              "iris/01/0/_": 0,
+              "iris/000/01/_": 1,
+              "iris/011/00/_": 0,
+              "echo/000/01/?": 0,
+              "echo/011/01/?": 1,
+              "echo/000/01/0": 0,
+              "echo/000/01/1": 1,
+              "echo/011/01/0": 1,
+              "echo/011/01/1": 1
+            },
+            "pay": [
+              9,
+              3,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "tickets": "4",
+        "worldWeights": [
+          "0",
+          "1/4",
+          "0",
+          "1/4",
+          "0",
+          "1/4",
+          "0",
+          "1/4"
+        ],
+        "expectations": [
+          "9",
+          "15/2",
+          "9",
+          "15/2",
+          "9",
+          "15/2",
+          "9",
+          "15/2"
+        ],
+        "value": "15/2",
+        "upper": "15/2",
+        "tightWorlds": [
+          "A:lost",
+          "B:lost",
+          "C:lost",
+          "D:lost"
+        ],
+        "pivots": 4
+      }
+    },
+    {
+      "mode": "echo",
+      "amended": true,
+      "search": {
+        "mode": "echo",
+        "amended": true,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A:clear",
+          "A:lost",
+          "B:clear",
+          "B:lost",
+          "C:clear",
+          "C:lost",
+          "D:clear",
+          "D:lost"
+        ],
+        "explored": 4971,
+        "excluded": 394,
+        "leaves": 2272,
+        "count": 280,
+        "ms": 18.653745000000015,
+        "heapBytes": 11343672,
+        "best": {
+          "pay": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            3
+          ],
+          "floor": 3,
+          "sum": 66,
+          "policy": {
+            "echo/0//_": 0,
+            "iris/0//_": 0,
+            "echo/00/0/_": 0,
+            "echo/01/0/_": 1,
+            "iris/00/0/_": 0,
+            "iris/01/0/_": 0,
+            "echo/000/00/_": 0,
+            "echo/011/01/_": 0,
+            "iris/000/00/?": 0,
+            "iris/011/00/?": 0,
+            "iris/000/00/0": 0,
+            "iris/000/00/1": 0,
+            "iris/011/00/0": 0,
+            "iris/011/00/1": 1
+          },
+          "canonical": "echo/0//_=0\necho/00/0/_=0\necho/000/00/_=0\necho/01/0/_=1\necho/011/01/_=0\niris/0//_=0\niris/00/0/_=0\niris/000/00/0=0\niris/000/00/1=0\niris/000/00/?=0\niris/01/0/_=0\niris/011/00/0=0\niris/011/00/1=1\niris/011/00/?=0",
+          "floorWorlds": [
+            "D:lost"
+          ]
+        }
+      },
+      "certificate": {
+        "status": "certified",
+        "mode": "echo",
+        "amended": true,
+        "revision": "16cc310c1455aa3df741f78ca2cdaaf5ec16351e621200077a13489947e4c63b",
+        "caseOrder": [
+          "A:clear",
+          "A:lost",
+          "B:clear",
+          "B:lost",
+          "C:clear",
+          "C:lost",
+          "D:clear",
+          "D:lost"
+        ],
+        "count": 280,
+        "explored": 4971,
+        "excluded": 394,
+        "entries": [
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/01/_": 0,
+              "iris/000/00/?": 0,
+              "iris/011/00/?": 0,
+              "iris/000/00/0": 0,
+              "iris/000/00/1": 0,
+              "iris/011/00/0": 0,
+              "iris/011/00/1": 1
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              3
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/01/_": 0,
+              "iris/000/00/?": 0,
+              "iris/011/00/?": 1,
+              "iris/000/00/0": 0,
+              "iris/000/00/1": 0,
+              "iris/011/00/0": 0,
+              "iris/011/00/1": 1
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              9,
+              9,
+              3,
+              9,
+              9
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/01/_": 1,
+              "iris/000/00/?": 0,
+              "iris/011/00/?": 0,
+              "iris/000/00/0": 0,
+              "iris/000/00/1": 1,
+              "iris/011/00/0": 0,
+              "iris/011/00/1": 0
+            },
+            "pay": [
+              9,
+              9,
+              9,
+              3,
+              9,
+              9,
+              9,
+              9
+            ]
+          },
+          {
+            "probability": "1/4",
+            "weight": "1",
+            "policy": {
+              "echo/0//_": 0,
+              "iris/0//_": 0,
+              "echo/00/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/00/0/_": 0,
+              "iris/01/0/_": 0,
+              "echo/000/00/_": 0,
+              "echo/011/01/_": 1,
+              "iris/000/00/?": 1,
+              "iris/011/00/?": 0,
+              "iris/000/00/0": 0,
+              "iris/000/00/1": 1,
+              "iris/011/00/0": 0,
+              "iris/011/00/1": 0
+            },
+            "pay": [
+              9,
+              3,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        ],
+        "tickets": "4",
+        "worldWeights": [
+          "0",
+          "1/4",
+          "0",
+          "1/4",
+          "0",
+          "1/4",
+          "0",
+          "1/4"
+        ],
+        "expectations": [
+          "9",
+          "15/2",
+          "9",
+          "15/2",
+          "9",
+          "15/2",
+          "9",
+          "15/2"
+        ],
+        "value": "15/2",
+        "upper": "15/2",
+        "tightWorlds": [
+          "A:lost",
+          "B:lost",
+          "C:lost",
+          "D:lost"
+        ],
+        "pivots": 4
+      }
+    }
+  ]
+}
